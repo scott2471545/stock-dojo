@@ -17,7 +17,7 @@
 <div id="c"></div><script>
 const ch=LightweightCharts.createChart(document.getElementById('c'),{layout:{background:{color:'#0a0e1a'},textColor:'#9fb3d1'},grid:{vertLines:{color:'#13203a'},horzLines:{color:'#13203a'}},timeScale:{timeVisible:true,secondsVisible:false},rightPriceScale:{borderColor:'#1c2c4a'}});
 const s=ch.addCandlestickSeries({upColor:'#ff5252',downColor:'#26a69a',borderUpColor:'#ff5252',borderDownColor:'#26a69a',wickUpColor:'#ff5252',wickDownColor:'#26a69a'});
-s.setData([{"time": 1796115600, "open": 96.5999984741211, "high": 100.0, "low": 96.5999984741211, "close": 100.0}, {"time": 1796115900, "open": 100.0, "high": 100.5, "low": 98.5, "close": 100.5}, {"time": 1796116200, "open": 101.0, "high": 101.0, "low": 100.5, "close": 100.5}]);
+s.setData([{"time": 1796115600, "open": 96.5999984741211, "high": 100.0, "low": 96.5999984741211, "close": 100.0}, {"time": 1796115900, "open": 100.0, "high": 100.5, "low": 98.5, "close": 100.5}, {"time": 1796116200, "open": 101.0, "high": 101.0, "low": 99.9000015258789, "close": 100.5}]);
 const ma5=ch.addLineSeries({color:'#e040fb',lineWidth:2,priceLineVisible:false,lastValueVisible:false,crosshairMarkerVisible:false});ma5.setData([{"time": 1796115600, "value": 97.71999969482422}, {"time": 1796115900, "value": 98.31999969482422}, {"time": 1796116200, "value": 99.01999969482422}]);
 const ma20=ch.addLineSeries({color:'#7e57c2',lineWidth:2,priceLineVisible:false,lastValueVisible:false,crosshairMarkerVisible:false});ma20.setData([{"time": 1796115600, "value": 97.71000061035156}, {"time": 1796115900, "value": 97.84500045776367}, {"time": 1796116200, "value": 97.99000053405761}]);
 s.createPriceLine({price:100.00,color:'#ffd54f',lineWidth:2,lineStyle:0,axisLabelVisible:true,title:'第一根高 100.00'});
