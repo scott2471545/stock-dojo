@@ -17,7 +17,7 @@
 <div id="c"></div><script>
 const ch=LightweightCharts.createChart(document.getElementById('c'),{layout:{background:{color:'#0a0e1a'},textColor:'#9fb3d1'},grid:{vertLines:{color:'#13203a'},horzLines:{color:'#13203a'}},timeScale:{timeVisible:true,secondsVisible:false},rightPriceScale:{borderColor:'#1c2c4a'}});
 const s=ch.addCandlestickSeries({upColor:'#ff5252',downColor:'#26a69a',borderUpColor:'#ff5252',borderDownColor:'#26a69a',wickUpColor:'#ff5252',wickDownColor:'#26a69a'});
-s.setData([{"time": 1796893200, "open": 1580.0, "high": 1580.0, "low": 1525.0, "close": 1525.0}, {"time": 1796893500, "open": 1520.0, "high": 1525.0, "low": 1520.0, "close": 1525.0}, {"time": 1796893800, "open": 1525.0, "high": 1525.0, "low": 1525.0, "close": 1525.0}]);
+s.setData([{"time": 1796893200, "open": 1580.0, "high": 1580.0, "low": 1525.0, "close": 1525.0}, {"time": 1796893500, "open": 1520.0, "high": 1525.0, "low": 1520.0, "close": 1525.0}, {"time": 1796893800, "open": 1525.0, "high": 1560.0, "low": 1520.0, "close": 1525.0}]);
 const ma5=ch.addLineSeries({color:'#e040fb',lineWidth:2,priceLineVisible:false,lastValueVisible:false,crosshairMarkerVisible:false});ma5.setData([{"time": 1796893200, "value": 1456.0}, {"time": 1796893500, "value": 1474.0}, {"time": 1796893800, "value": 1491.0}]);
 const ma20=ch.addLineSeries({color:'#7e57c2',lineWidth:2,priceLineVisible:false,lastValueVisible:false,crosshairMarkerVisible:false});ma20.setData([{"time": 1796893200, "value": 1446.0}, {"time": 1796893500, "value": 1450.5}, {"time": 1796893800, "value": 1454.75}]);
 s.createPriceLine({price:1580.00,color:'#ffd54f',lineWidth:2,lineStyle:0,axisLabelVisible:true,title:'第一根高 1580.00'});
