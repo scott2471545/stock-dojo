@@ -35,6 +35,31 @@ function defenseGrid(def){
     <div class="legend"><i style="color:var(--teal)">▎本交易日判定價</i><i style="color:var(--gold)">▎下一交易日價</i><i>月線=20日均・三日低=不含當日前三日低</i></div>`;
 }
 
+/* 明日守價表（個股健康卡最上方：最大字＝明日守價） */
+function guardCard(g){
+  const toneCls = g.tone==='ok'?'ok':g.tone==='warn'?'warn':g.tone==='danger'?'danger':'';
+  const big = g.guard ? `<div class="gd-big mono">${fmt(g.guard.price)}</div><div class="gd-sub">${esc(g.guard.name)}・現價高出 ${g.guard.distPct==null?'—':fmt(g.guard.distPct)+'%'}</div>`
+                      : `<div class="gd-big mono">—</div><div class="gd-sub">現價下方沒有防守線</div>`;
+  const row = (r)=>{
+    const st = r.brokeToday ? '<span class="pill broke">✕ 今天跌破</span>' : r.above ? '<span class="pill held">✓ 在上方</span>' : '<span class="pill broke">✕ 在下方</span>';
+    const isG = g.guard && g.guard.key===r.key;
+    return `<tr class="${isG?'gd-hit':''}${r.demo?' gd-demo':''}"><td class="name">${isG?'🎯 ':''}${esc(r.name)}${r.demo?' '+demoTag():''}</td>
+      <td class="mono"><b>${fmt(r.price)}</b></td>
+      <td class="mono ${r.distPct==null?'':r.distPct>=0?'up':'down'}">${r.distPct==null?'—':(r.distPct>0?'+':'')+fmt(r.distPct)+'%'}</td>
+      <td>${st}</td></tr><tr class="gd-mean${r.demo?' gd-demo':''}"><td colspan="4">${esc(r.meaning)}</td></tr>`;
+  };
+  const k = g.koudi;
+  const kd = k ? `<div class="gd-koudi">📐 月線扣抵 <b class="mono">${fmt(k.price)}</b>（月線目前${esc(k.slopeNow||'—')}）：${esc(k.say)}</div>` : '';
+  const card = el('div','card gd-card gd-'+toneCls,
+    h2('🎯 明日守價表', `<span class="badge ${toneCls}">${esc(g.label)}</span>`)+
+    `<div class="gd-top"><div><div class="gd-cap">明日守價</div>${big}</div>
+       <div class="gd-say">${esc(g.say)}</div></div>
+     <div class="scroll-x"><table class="t gd-t"><thead><tr><th class="name">防守線</th><th>明日價</th><th>現價距離</th><th>狀態</th></tr></thead><tbody>${g.rows.map(row).join('')}</tbody></table></div>
+     ${kd}
+     <div class="mini-note" style="margin-top:6px">守價＝現價下方最先碰到的主要防守線（月線或三日低取高者）。距守價 ≤${g.nearPct}% 標「貼線」。紅半定義待確認，只列參考、不列入判定。皆為收盤後算、給下一交易日用。</div>`);
+  return card;
+}
+
 /* ================= 首頁 ================= */
 Views.home = async ()=>{
   const c=el('div');
@@ -105,6 +130,8 @@ Views.diag = async (q)=>{
       <span class="chg mono ${dirClass(d.chg)}">${arrow(d.chg)} ${signPct(d.chg)}</span></div>
      <div class="note">📅 ${d.asOf} 收盤・昨收 ${fmt(d.prevClose)}｜來源 ${esc(d.prov.source)}・${d.prov.demo?'示範資料':'正式'}</div>
      <div class="chips" style="margin-top:8px">${(META.warroomCodes||[]).includes(d.code)?`<a class="chip" href="${warUrl('突破_'+d.code+'.html')}" target="_blank" rel="noopener">🔴 盤中突破K ↗</a>`:''}<a class="chip" href="${WARROOM_BASE}" target="_blank" rel="noopener">🧱 族群牆 ↗</a></div>`));
+  // 明日守價表
+  if(d.guard) c.appendChild(guardCard(d.guard));
   // 總覽
   const ov=el('div','card',h2('🩺 個股總覽', d.defenses.statusLabel));
   ov.appendChild(el('div','chips',
@@ -218,16 +245,17 @@ Views.health = async ()=>{
     const d=await API.get('/health');
     if(!d.rows.length){body.innerHTML='<div class="empty">尚未加入持股。上方新增，或批次貼上。</div>';return;}
     const rows=d.rows.slice();
-    let html='<div class="scroll-x"><table class="t"><thead><tr><th class="name">股票</th><th>成本/股數</th><th>損益%</th><th>綜合</th><th>基本</th><th>籌碼</th><th>技術</th><th>月線</th><th>三日低</th><th></th></tr></thead><tbody>';
+    let html='<div class="scroll-x"><table class="t"><thead><tr><th class="name">股票</th><th>成本/股數</th><th>損益%</th><th>綜合</th><th>基本</th><th>籌碼</th><th>技術</th><th>明日守價</th><th>月線</th><th>三日低</th><th></th></tr></thead><tbody>';
     rows.forEach(r=>{
-      if(r.error){html+=`<tr><td class="name">${r.code}</td><td colspan="8" class="down">${esc(r.error)}</td><td><span class="lk" data-del="${r.id||''}">刪</span></td></tr>`;return;}
+      if(r.error){html+=`<tr><td class="name">${r.code}</td><td colspan="9" class="down">${esc(r.error)}</td><td><span class="lk" data-del="${r.id||''}">刪</span></td></tr>`;return;}
       html+=`<tr><td class="name"><span class="lk" data-go="${r.code}">${esc(r.name)} <small style="color:var(--muted)">${r.code}</small></span></td>
         <td class="mono">${fmt(r.cost)}／${fmtInt(r.shares)}</td>
         <td class="mono ${dirClass(r.pnl.pct)}">${signPct(r.pnl.pct)}<div class="mini-note">${r.pnl.amt==null?'':(r.pnl.amt>0?'+':'')+fmtInt(r.pnl.amt)}</div></td>
         <td class="mono"><b>${r.comp}</b></td><td class="mono">${r.fund??'—'}</td><td class="mono">${r.chip??'—'}</td><td class="mono">${r.tech??'—'}</td>
+        <td class="mono"><b>${fmt(r.guardPrice)}</b>${r.guardLabel?`<div><span class="badge ${r.guardTone==='ok'?'ok':r.guardTone==='danger'?'danger':'warn'}" style="font-size:10.5px;padding:1px 6px">${esc(r.guardLabel)}</span></div>`:''}</td>
         <td class="mono">${fmt(r.defMonth)}</td><td class="mono">${fmt(r.defLow3)}</td>
         <td><span class="lk" data-go="${r.code}">問診</span></td></tr>`;});
-    html+='</tbody></table></div><div class="mini-note" style="margin-top:6px">綜合=基本/籌碼/技術平均（0-100，示範規則）。防守為下一交易日價。</div>';
+    html+='</tbody></table></div><div class="mini-note" style="margin-top:6px">綜合=基本/籌碼/技術平均（0-100，示範規則）。防守為下一交易日價；明日守價＝現價下方最先碰到的月線或三日低。</div>';
     body.innerHTML=html;
     body.querySelectorAll('[data-go]').forEach(a=>a.onclick=()=>goStock(a.dataset.go));
   }

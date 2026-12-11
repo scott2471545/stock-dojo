@@ -162,3 +162,17 @@ table.t tr.self{background:rgba(242,177,52,.08)}
 .bars .bs{background:rgba(255,90,95,.16);color:var(--up)}.bars .bm{background:rgba(242,177,52,.14);color:var(--gold-soft)}.bars .bw{background:rgba(31,191,117,.16);color:var(--down)}
 .riverbar{height:22px;border-radius:6px;background:linear-gradient(90deg,var(--down),var(--gold),var(--up));position:relative;margin:8px 0}
 .riverbar .mark{position:absolute;top:-4px;width:2px;height:30px;background:var(--text)}
+
+/* 明日守價表 */
+.gd-card .gd-top{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin:4px 0 10px}
+.gd-cap{font-size:12px;color:var(--muted)}
+.gd-big{font-size:40px;font-weight:900;line-height:1.05;color:var(--gold-soft)}
+.gd-ok .gd-big{color:var(--teal)}.gd-danger .gd-big{color:var(--danger)}
+.gd-sub{font-size:12px;color:var(--muted)}
+.gd-say{flex:1;min-width:180px;font-size:15px;font-weight:700;line-height:1.5}
+.gd-t tr.gd-hit td{background:rgba(242,177,52,.08)}
+.gd-t tr.gd-mean td{font-size:11.5px;color:var(--muted);padding-top:0;border-top:none}
+.gd-t tr.gd-demo{opacity:.7}
+.gd-koudi{margin-top:8px;font-size:12.5px;background:var(--card-2);border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+.gd-card.gd-danger{border-color:rgba(255,107,107,.5)}.gd-card.gd-warn{border-color:rgba(242,177,52,.45)}
+.gd-t tr.gd-mean td{text-align:left}

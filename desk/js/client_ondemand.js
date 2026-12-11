@@ -134,7 +134,7 @@
       const pnl={amt: h.shares?Math.round((b.close-h.cost)*h.shares):null, pct: h.cost?Math.round((b.close-h.cost)/h.cost*10000)/100:null};
       rows.push({id:h.id, code:b.code, name:b.name, cost:h.cost, shares:h.shares, note:h.note, close:b.close, chg:b.chg,
         pnl, fund:b.fund, chip:b.chip, tech:b.tech, comp:b.comp, grade:b.grade,
-        defMonth:b.defMonth, defLow3:b.defLow3, redHalf:b.redHalf});
+        defMonth:b.defMonth, defLow3:b.defLow3, redHalf:b.redHalf, guardPrice:b.guardPrice, guardName:b.guardName, guardLabel:b.guardLabel, guardTone:b.guardTone});
     }
     return {asOf:D.meta.asOf, rows};
   }
