@@ -10,14 +10,14 @@
 .cmb{border-radius:5px;padding:2px 8px;font-weight:bold;background:#0a0e1a}</style></head><body>
 <div class="hd"><a class="bk" href="index.html">← 回戰情室</a>
 <h2>📈 1615 大山　多空戰法（5分K）</h2>
-<div class="s">2026-12-22　收 <b>41.75</b>　｜　突破門檻 <b>41.30</b>（起漲K高點）　｜　站上確認：<b>09:15</b>　<b style="color:#ffb300">⚠量不足(0.0x)</b></div>
+<div class="s">2026-12-22　收 <b>41.75</b>　｜　突破門檻 <b>41.30</b>（起漲K高點）　｜　站上確認：<b>09:15</b>　<b style="color:#ffb300">⚠量不足(0.5x)</b></div>
 <div class="s">🎯 第一根高 <b style="color:#ffd54f">41.25</b>　現價→<b style="color:#ff5252">多</b>　｜　5MA <b>41.46</b> / 20MA <b>41.50</b> →<b style="color:#26a69a">月線空</b>　｜　綜合 <span class="cmb" style="color:#ffb300">多＋月線空</span>　<span style="color:#6f7da0">紫=5MA 深紫=20MA 金=第一根高 青=突破門檻</span></div></div>
 <div class="nav"><a href="突破_1618.html">◀ 合機</a><a class="bk" href="index.html">⌂ 戰情室</a><a class="dis">族尾 ▶</a></div>
 <div class="ohlc" id="ohlc">移動游標看每根K棒的 開/收/低/高</div>
 <div id="c"></div><script>
 const ch=LightweightCharts.createChart(document.getElementById('c'),{layout:{background:{color:'#0a0e1a'},textColor:'#9fb3d1'},grid:{vertLines:{color:'#13203a'},horzLines:{color:'#13203a'}},timeScale:{timeVisible:true,secondsVisible:false},rightPriceScale:{borderColor:'#1c2c4a'}});
 const s=ch.addCandlestickSeries({upColor:'#ff5252',downColor:'#26a69a',borderUpColor:'#ff5252',borderDownColor:'#26a69a',wickUpColor:'#ff5252',wickDownColor:'#26a69a'});
-s.setData([{"time": 1797930000, "open": 41.25, "high": 41.25, "low": 41.25, "close": 41.25}, {"time": 1797930600, "open": 41.25, "high": 41.29999923706055, "low": 41.25, "close": 41.29999923706055}, {"time": 1797930900, "open": 41.75, "high": 41.75, "low": 41.75, "close": 41.75}]);
+s.setData([{"time": 1797930000, "open": 41.25, "high": 41.25, "low": 41.25, "close": 41.25}, {"time": 1797930600, "open": 41.25, "high": 41.29999923706055, "low": 41.25, "close": 41.29999923706055}, {"time": 1797930900, "open": 41.70000076293945, "high": 41.75, "low": 41.70000076293945, "close": 41.75}]);
 const ma5=ch.addLineSeries({color:'#e040fb',lineWidth:2,priceLineVisible:false,lastValueVisible:false,crosshairMarkerVisible:false});ma5.setData([{"time": 1797930000, "value": 41.45}, {"time": 1797930600, "value": 41.40999984741211}, {"time": 1797930900, "value": 41.45999984741211}]);
 const ma20=ch.addLineSeries({color:'#7e57c2',lineWidth:2,priceLineVisible:false,lastValueVisible:false,crosshairMarkerVisible:false});ma20.setData([{"time": 1797930000, "value": 41.4899995803833}, {"time": 1797930600, "value": 41.4899995803833}, {"time": 1797930900, "value": 41.5024995803833}]);
 s.createPriceLine({price:41.25,color:'#ffd54f',lineWidth:2,lineStyle:0,axisLabelVisible:true,title:'第一根高 41.25'});
